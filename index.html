@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 하루 | 데일리 대시보드</title>
+<style>
+:root{--ink:#655477;--muted:#988ca2;--line:#eee7f1;--pink:#f9eaf1;--lav:#f0eafa;--mint:#eaf5f0;--cream:#fff5df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#fbf9fc;color:var(--ink);font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 22px 54px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:35px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.2px;line-height:1.25}.logo span{color:#d88cae}.sub{font-size:10px;letter-spacing:3px;color:#b6a9bd;margin-top:7px}
+nav{display:flex;gap:17px;flex-wrap:wrap;font-size:13px}nav a,.quick a{color:inherit;text-decoration:none}nav a:hover,.quick a:hover{color:#cf7fa5}
+h2{font-size:21px;text-align:center;margin:28px 0 20px}
+.topgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 5px 20px #75608008}
+.info{text-align:center;background:#fbf8fc}.info .label{font-weight:700;color:#95869e;font-size:15px}.big{font-size:31px;font-weight:900;margin:12px 0 3px}.small{font-size:15px;font-weight:700}
+select,input,textarea,button{font:inherit;color:inherit}select{border:1px solid var(--line);border-radius:12px;padding:9px;background:#fff}
+.quote{margin-top:16px;text-align:center;padding:35px 20px;background:linear-gradient(110deg,#fff0f5,#f4effb,#eff8f4);border:1px solid #f0e6f0;border-radius:22px}
+.quote .eyebrow{font-size:14px;font-weight:800}.quote p{font-size:23px;font-weight:850;margin:18px 0 10px}.quote small{color:#a899ad}
+.actions{display:flex;justify-content:center;gap:10px;margin:18px 0 30px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:999px;padding:11px 18px;background:#fff;cursor:pointer;font-weight:700}.btn.primary{background:var(--lav)}.btn:hover{filter:brightness(.98);transform:translateY(-1px)}
+.columns{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+.section-title{display:flex;justify-content:space-between;align-items:center;font-weight:850;font-size:17px;margin-bottom:15px}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calendar-head button{border:0;background:var(--lav);border-radius:10px;padding:7px 12px;cursor:pointer}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.calendar div{padding:9px 2px;border-radius:10px;font-size:13px}.dow{color:#ad9eb4;font-weight:800}.day{cursor:pointer}.day:hover{background:var(--pink)}.day.today{background:#f8e6ef;font-weight:900}.day.selected{outline:2px solid #d79ab7}.day.has-event:after{content:"•";display:block;color:#d17fa6;font-size:16px;line-height:8px}
+.entry{display:flex;gap:8px;margin:10px 0}.entry input{min-width:0;flex:1;border:1px solid var(--line);border-radius:11px;padding:10px}.entry button{border:0;background:var(--lav);border-radius:11px;padding:0 14px;cursor:pointer}
+ul{list-style:none;padding:0;margin:10px 0 0}li{display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid #f4eff5;font-size:14px}li span{flex:1;overflow-wrap:anywhere}li.done span{text-decoration:line-through;color:#b8afbd}li button{border:0;background:transparent;color:#b4a8ba;cursor:pointer}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:13px;padding:12px;resize:vertical;line-height:1.6}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick a{display:block;text-align:center;padding:15px 8px;border-radius:14px;background:#faf6fb;font-size:13px;font-weight:750}.quick a:nth-child(3n+2){background:#f2f7f3}.quick a:nth-child(3n){background:#fff7e9}
+.hint{font-size:11px;color:#aa9eaf;margin-top:9px}.footer{text-align:center;color:#b6aabd;font-size:11px;margin-top:30px}
+@media(max-width:760px){.wrap{padding:20px 14px}.topgrid,.columns{grid-template-columns:1fr}.topgrid{gap:10px}.info{padding:17px}.big{font-size:27px}header{align-items:flex-start;flex-direction:column}nav{gap:12px}.quote p{font-size:19px}.quick{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><div class="logo">🌷 나의 하루 <span>아카이브</span></div><div class="sub">MY DAILY DASHBOARD</div></div>
+  <nav><a href="#today">오늘</a><a href="#calendar">달력</a><a href="#todo">할 일</a><a href="#memo">메모</a><a href="#links">바로가기</a></nav>
+</header>
+<h2 id="today">오늘의 하루를 차근차근 채워봐요 ✨</h2>
+<div class="topgrid">
+  <div class="panel info"><div class="label">🗓️ 오늘은</div><div class="big" id="date">--월 --일</div><div class="small" id="weekday">요일</div></div>
+  <div class="panel info"><div class="label">🕒 지금 시간</div><div class="big" id="clock">--:--:--</div><div class="small" id="ampm">오늘도 좋은 하루!</div></div>
+  <div class="panel info"><div class="label">🌤️ 오늘의 날씨</div><div style="margin:13px 0"><span id="weather" class="big" style="font-size:25px">날씨 확인 중</span></div><div class="small" id="place">위치 권한을 허용하면 확인할 수 있어요</div></div>
+</div>
+<div class="quote"><div class="eyebrow">🌈 오늘의 긍정 한마디</div><p id="quote">작은 걸음도 분명 앞으로 나아가는 중이에요.</p><small>오늘의 나를 다정하게 응원해요 💗</small></div>
+<div class="actions"><button class="btn primary" onclick="newQuote()">💌 응원 문구 바꾸기</button><button class="btn" onclick="document.querySelector('#todoInput').focus()">✏️ 할 일 적기</button></div>
+<div class="columns">
+  <section class="panel" id="calendar"><div class="section-title">📅 나의 달력</div><div class="calendar-head"><button onclick="moveMonth(-1)">‹</button><strong id="monthLabel"></strong><button onclick="moveMonth(1)">›</button></div><div class="calendar" id="calendarGrid"></div><div class="hint" id="selectedDate">날짜를 선택해 일정을 기록해 보세요.</div><div class="entry"><input id="eventInput" placeholder="선택한 날짜의 일정 입력"><button onclick="addEvent()">추가</button></div><ul id="eventList"></ul></section>
+  <section class="panel" id="todo"><div class="section-title">🌱 오늘의 할 일 <span class="hint" id="todoCount"></span></div><div class="entry"><input id="todoInput" placeholder="오늘 해야 할 일을 적어보세요"><button onclick="addTodo()">추가</button></div><ul id="todoList"></ul><div class="hint">체크한 항목은 완료 표시돼요. 이 브라우저에 자동 저장됩니다.</div></section>
+  <section class="panel" id="memo"><div class="section-title">📝 작은 메모장</div><textarea id="memoText" placeholder="잊지 않도록 생각과 아이디어를 적어두세요."></textarea><div class="hint" id="memoStatus">메모는 자동 저장됩니다.</div></section>
+  <section class="panel" id="links"><div class="section-title">🔖 자주 쓰는 바로가기</div><div class="quick">
+    <a href="https://www.goe.go.kr/" target="_blank" rel="noopener">경기도교육청 ↗</a>
+    <a href="https://www.neis.go.kr/" target="_blank" rel="noopener">나이스 ↗</a>
+    <a href="https://www.canva.com/" target="_blank" rel="noopener">Canva ↗</a>
+    <a href="https://class.hiclass.net/" target="_blank" rel="noopener">하이클래스 ↗</a>
+    <a href="https://drive.google.com/" target="_blank" rel="noopener">Google Drive ↗</a>
+    <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a>
+  </div><div class="hint">원하는 사이트 주소로 링크를 바꿔 사용할 수 있어요.</div></section>
+</div>
+<div class="footer">오늘도 나답게, 한 걸음씩 🌷</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function tick(){const d=new Date();$('date').textContent=`${d.getMonth()+1}월 ${d.getDate()}일`;$('weekday').textContent=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'][d.getDay()];$('clock').textContent=d.toLocaleTimeString('ko-KR',{hour12:false});$('ampm').textContent=d.getHours()<12?'오전이에요':'오후예요'}tick();setInterval(tick,1000);
+const quotes=['작은 걸음도 분명 앞으로 나아가는 중이에요.','완벽하지 않아도 괜찮아요. 시작한 것만으로 충분해요.','오늘의 나에게 조금 더 다정해져도 좋아요.','천천히 가도 괜찮아요. 나만의 속도가 있으니까요.','오늘 해낸 작은 일들을 스스로 칭찬해 주세요.','잠깐 쉬어 가는 것도 앞으로 나아가는 방법이에요.'];function newQuote(){$('quote').textContent=quotes[Math.floor(Math.random()*quotes.length)]}
+const key='myDailyDashboard_v1';let data={todos:[],events:{},memo:''};try{data={...data,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}function save(){localStorage.setItem(key,JSON.stringify(data))}
+function renderTodos(){$('todoList').innerHTML='';data.todos.forEach((t,i)=>{const li=document.createElement('li');if(t.done)li.className='done';const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{t.done=cb.checked;save();renderTodos()};const span=document.createElement('span');span.textContent=t.text;const del=document.createElement('button');del.textContent='삭제';del.onclick=()=>{data.todos.splice(i,1);save();renderTodos()};li.append(cb,span,del);$('todoList').append(li)});$('todoCount').textContent=`${data.todos.filter(x=>x.done).length}/${data.todos.length} 완료`}
+function addTodo(){const v=$('todoInput').value.trim();if(!v)return;data.todos.push({text:v,done:false});$('todoInput').value='';save();renderTodos()}$('todoInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTodo()});renderTodos();
+let view=new Date(),selected=new Date();const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function renderCalendar(){const y=view.getFullYear(),m=view.getMonth();$('monthLabel').textContent=`${y}년 ${m+1}월`;$('calendarGrid').innerHTML='';['일','월','화','수','목','금','토'].forEach(x=>{const e=document.createElement('div');e.className='dow';e.textContent=x;$('calendarGrid').append(e)});const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();for(let i=0;i<first;i++)$('calendarGrid').append(document.createElement('div'));for(let n=1;n<=last;n++){const d=new Date(y,m,n),e=document.createElement('div');e.className='day';if(dateKey(d)===dateKey(new Date()))e.classList.add('today');if(dateKey(d)===dateKey(selected))e.classList.add('selected');if(data.events[dateKey(d)]?.length)e.classList.add('has-event');e.textContent=n;e.onclick=()=>{selected=d;renderCalendar()};$('calendarGrid').append(e)}$('selectedDate').textContent=`${dateKey(selected)} 일정`;renderEvents()}
+function moveMonth(n){view=new Date(view.getFullYear(),view.getMonth()+n,1);renderCalendar()}
+function renderEvents(){$('eventList').innerHTML='';(data.events[dateKey(selected)]||[]).forEach((v,i)=>{const li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');s.textContent=v;b.textContent='삭제';b.onclick=()=>{data.events[dateKey(selected)].splice(i,1);save();renderCalendar()};li.append(s,b);$('eventList').append(li)})}
+function addEvent(){const v=$('eventInput').value.trim();if(!v)return;const k=dateKey(selected);data.events[k]??=[];data.events[k].push(v);$('eventInput').value='';save();renderCalendar()}$('eventInput').addEventListener('keydown',e=>{if(e.key==='Enter')addEvent()});renderCalendar();
+$('memoText').value=data.memo;$('memoText').addEventListener('input',()=>{data.memo=$('memoText').value;save();$('memoStatus').textContent='저장했어요 ✓'});
+async function weather(){if(!navigator.geolocation){$('weather').textContent='날씨 확인 불가';return}navigator.geolocation.getCurrentPosition(async p=>{try{const {latitude:lat,longitude:lon}=p.coords;const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=auto`);const j=await r.json(),c=j.current,labels={0:'☀️ 맑음',1:'🌤️ 대체로 맑음',2:'⛅ 구름 조금',3:'☁️ 흐림',45:'🌫️ 안개',48:'🌫️ 안개',51:'🌦️ 이슬비',61:'🌧️ 비',63:'🌧️ 비',65:'🌧️ 강한 비',71:'❄️ 눈',80:'🌦️ 소나기',95:'⛈️ 뇌우'};$('weather').textContent=`${labels[c.weather_code]||'🌤️ 날씨'} ${Math.round(c.temperature_2m)}℃`;$('place').textContent='현재 위치 기준 · Open-Meteo'}catch(e){$('weather').textContent='날씨를 불러오지 못했어요'}} ,()=>{$('weather').textContent='위치 권한이 필요해요';$('place').textContent='브라우저에서 위치 권한을 허용해 주세요'})}weather();
+</script>
+</body></html>
